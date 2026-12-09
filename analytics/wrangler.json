@@ -1,0 +1,15 @@
+{
+  "name": "nvvsbench-regional-visits",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nvvsbench-regional-visits",
+      "database_id": "bab37f00-427d-4654-85db-f33fea8c7608"
+    }
+  ]
+}
