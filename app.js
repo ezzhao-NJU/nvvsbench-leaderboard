@@ -1,7 +1,6 @@
 import { metricGroups, metrics, models, results, uncertaintyLabels } from "./data/benchmark.js";
 import { renderRankingChart } from "./ranking-chart.js?v=3";
 import { initHeroWave } from "./hero-wave.js?v=5";
-import { initVisitorMap } from "./visitors.js?v=2";
 
 const modelIndex = new Map(models.map(model => [model.id, model]));
 const languageNames = { en: "English", zh: "Chinese" };
@@ -430,4 +429,8 @@ document.querySelector('a[href="#methodology"]').addEventListener("click", () =>
 openLinkedSection();
 installExplorer();
 initHeroWave(document.querySelector(".hero-wave"));
-initVisitorMap();
+import("./visitors.js?v=4")
+  .then(({ initVisitorMap }) => initVisitorMap())
+  .catch(() => {
+    document.querySelector("#visit-note").textContent = "Visitor statistics could not be loaded.";
+  });
