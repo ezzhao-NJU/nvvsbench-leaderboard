@@ -9,9 +9,9 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=7">
   <link rel="stylesheet" href="./visitors.css?v=4">
-  <link rel="stylesheet" href="./challenge.css?v=2">
+  <link rel="stylesheet" href="./challenge.css?v=3">
   <script type="module" src="./app.js?v=7"></script>
-  <script type="module" src="./challenge.js?v=2"></script>
+  <script type="module" src="./challenge.js?v=3"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -192,83 +192,80 @@
         <h2 id="challenge-ranking-title">Model rankings</h2>
         <a class="text-link" href="#challenge-scoring"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-paper"/></svg> Scoring</a>
       </div>
-      <div class="explorer">
+      <section class="explorer" id="challenge-track1" aria-labelledby="understanding-title">
         <div class="explorer-top">
-          <div class="evaluation-nav" role="group" aria-label="Challenge track">
-            <button type="button" data-track="track1" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-headphones"/></svg> Track 1 · Understanding</button>
-            <button type="button" data-track="track2" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-spark"/></svg> Track 2 · Generation</button>
+          <h3 id="understanding-title"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-headphones"/></svg>Track 1 · Understanding</h3>
+        </div>
+      </section>
+      <section class="explorer" id="challenge-track2" aria-labelledby="generation-title">
+        <div class="explorer-top">
+          <h3 id="generation-title"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-spark"/></svg>Track 2 · Generation</h3>
+        </div>
+      </section>
+      <template id="challenge-explorer">
+        <div class="view-tools">
+          <div class="segmented view-switch" role="tablist" aria-label="Challenge results view">
+            <button type="button" role="tab" data-view="chart" aria-selected="true">Chart</button>
+            <button type="button" role="tab" data-view="table" aria-selected="false" tabindex="-1">Table</button>
           </div>
-          <div class="view-tools">
-            <div class="segmented view-switch" role="tablist" aria-label="Challenge results view">
-              <button type="button" id="challenge-chart-tab" role="tab" aria-controls="challenge-chart" aria-selected="true">Chart</button>
-              <button type="button" id="challenge-table-tab" role="tab" aria-controls="challenge-table-panel" aria-selected="false" tabindex="-1">Table</button>
-            </div>
-            <button class="tool-button" id="challenge-csv" type="button" title="Download the current ranking as CSV"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-download"/></svg> CSV</button>
-          </div>
+          <button class="tool-button challenge-csv" type="button" title="Download the current ranking as CSV"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-download"/></svg> CSV</button>
         </div>
         <div class="controls">
           <div class="filter language-filter">
-            <span class="filter-label" id="challenge-language-label">Language</span>
-            <div class="segmented" role="group" aria-labelledby="challenge-language-label">
+            <span class="filter-label">Language</span>
+            <div class="segmented" role="group" aria-label="Language">
               <button type="button" data-language="bilingual" aria-pressed="true">Bilingual</button>
               <button type="button" data-language="en" aria-pressed="false">English</button>
               <button type="button" data-language="zh" aria-pressed="false">Chinese</button>
             </div>
           </div>
-          <label class="filter" id="challenge-score-filter" hidden>
+          <label class="filter score-filter">
             <span class="filter-label">Evaluation</span>
             <span class="select-wrap">
-              <select id="challenge-score">
+              <select>
                 <option value="overall">Overall</option>
                 <option value="objective">Objective</option>
                 <option value="subjective">Subjective</option>
               </select>
             </span>
           </label>
-          <div class="filter">
-            <span class="filter-label" id="challenge-mode-label">Ranking</span>
-            <div class="segmented" role="group" aria-labelledby="challenge-mode-label">
-              <button type="button" data-mode="competition" aria-pressed="true">Competition</button>
-              <button type="button" data-mode="all" aria-pressed="false">All systems</button>
-            </div>
-          </div>
           <label class="filter metric-filter">
             <span class="filter-label">Rank by</span>
-            <span class="select-wrap"><select id="challenge-metric"></select></span>
+            <span class="select-wrap"><select></select></span>
           </label>
           <label class="filter search-filter">
             <span class="filter-label">Models</span>
-            <span class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-search"/></svg><input id="challenge-search" type="search" autocomplete="off" placeholder="Search models…"></span>
+            <span class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-search"/></svg><input type="search" autocomplete="off" placeholder="Search models…"></span>
           </label>
         </div>
-        <p id="challenge-count" class="sr-only" role="status"></p>
-        <section id="challenge-chart" class="chart-panel" role="tabpanel" aria-labelledby="challenge-chart-tab">
+        <p class="sr-only" role="status"></p>
+        <section class="chart-panel" role="tabpanel">
           <div class="panel-heading chart-heading">
-            <div><h3></h3><p></p></div>
+            <div><h4></h4><p></p></div>
           </div>
           <div class="ranking-chart" aria-label="Challenge scores by system"></div>
           <p class="chart-summary"></p>
         </section>
-        <section id="challenge-table-panel" class="table-panel" role="tabpanel" aria-labelledby="challenge-table-tab" hidden>
+        <section class="table-panel" role="tabpanel" hidden>
           <div class="panel-heading table-heading">
             <p>Select two or three models to compare.</p>
             <button class="tool-button compare-button" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-compare"/></svg> Compare <span hidden></span></button>
           </div>
           <div class="table-scroll" tabindex="0" aria-label="Scrollable challenge ranking table">
-            <table id="challenge-table" class="model-ranking-table"><thead></thead><tbody></tbody></table>
+            <table class="model-ranking-table"><thead></thead><tbody></tbody></table>
           </div>
           <p class="ranking-note"></p>
         </section>
-      </div>
+      </template>
     </section>
     <div class="support">
       <details class="support-section" id="challenge-notes">
         <summary><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bars"/></svg> Evaluation details</span></summary>
         <div class="support-content">
-          <p data-notes="understanding">Detecting and transcribing non-verbal vocalizations in speech. The objective ranking averages the Chinese and English scores. Per-language F1, mNTD and CER/WER are available for the top five submissions and Gemini. The organizers did not report a breakdown for NVV-Gen.</p>
-          <p id="generation-description" hidden>Synthesizing speech with non-verbal vocalizations. Final ranking combines objective automatic scoring with a subjective listening test.</p>
+          <p><b>Track 1 · Understanding.</b> Detecting and transcribing non-verbal vocalizations in speech. The objective ranking averages the Chinese and English scores. Per-language F1, mNTD and CER/WER are available for the top five submissions and Gemini. The organizers did not report a breakdown for NVV-Gen.</p>
+          <p class="panel-note"><b>Track 2 · Generation.</b> Synthesizing speech with non-verbal vocalizations. Final ranking combines objective automatic scoring with a subjective listening test.</p>
           <div data-notes="overall" hidden>
-            <p class="panel-note">Final score = 0.30 × Objective + 0.70 × Subjective; Bilingual is the mean of the ZH and EN final scores. <b>VocalMind</b> is the organizers' post-trained system, listed for reference only — it does not enter the official award ranking. Commercial systems have objective scores only and are listed in the Objective tab. Switching to the <b>All systems ranking</b> view re-orders the table by score and changes no official result.</p>
+            <p class="panel-note">Final score = 0.30 × Objective + 0.70 × Subjective; Bilingual is the mean of the ZH and EN final scores. <b>VocalMind</b> is the organizers' post-trained system, listed for reference only — it does not enter the official award ranking. Select <b>Objective</b> to include commercial systems, which only have automatic scores.</p>
           </div>
           <div data-notes="objective" hidden>
             <p class="panel-note">LALM automatic evaluation — Track2Score = norm(0.30A + 0.25P + 0.15N + 0.15Q + 0.15E); Final is the mean of ZH and EN, and forms the objective component of the Overall score. Commercial systems (Gemini 3.1 Flash TTS Preview, ElevenLabs) and <b>VocalMind</b>, the organizers' non-competing system, are shown for comparison; no human listening test was run for the commercial systems, and VocalMind takes no part in the official ranking, so none of them receives an official overall award position.</p>
@@ -316,7 +313,7 @@
               <li class="legend-item"><span class="status-badge b-noncompeting">Non-competing</span> organizers' internal system, out of competition</li>
               <li class="legend-item"><span class="status-badge b-nc">Commercial</span> external system, out of competition</li>
             </ul>
-            <p class="legend-note"><b>Competition</b> with the bilingual score shows the published standings. NVV-Gen has a reference position in Track 2 only. <b>All systems</b> includes commercial and non-competing systems in the score order. Sorting by an individual metric or language leaves the official awards unchanged.</p>
+            <p class="legend-note">Rankings include all systems with a published score for the selected metric, including commercial and non-competing systems. These positions do not change the official awards.</p>
           </div>
         </div>
       </details>

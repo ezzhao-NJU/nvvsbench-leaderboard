@@ -1,11 +1,31 @@
 .challenge-view { scroll-margin-top: 150px; }
 .challenge-view .hero-meta strong { font-size: 14px; }
-.challenge-view .evaluation-nav button[aria-pressed="true"] { background: var(--accent-soft); }
-.challenge-view .controls {
-  grid-template-columns: max-content max-content minmax(190px, 1fr) minmax(150px, .8fr);
+.challenge-view .explorer { scroll-margin-top: 140px; }
+.challenge-view .explorer + .explorer { margin-top: 20px; }
+.challenge-view .explorer-top { padding: 8px 14px; gap: 8px 12px; }
+.challenge-view .explorer-top h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  letter-spacing: -.02em;
 }
-.challenge-view .controls:has(#challenge-score-filter:not([hidden])) {
-  grid-template-columns: max-content 132px max-content minmax(180px, 1fr) minmax(150px, .8fr);
+.challenge-view .explorer-top h3 svg {
+  width: 19px;
+  height: 19px;
+  color: var(--accent);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.challenge-view .chart-heading h4 { margin: 0; font-size: 17px; letter-spacing: -.02em; }
+.challenge-view .controls {
+  grid-template-columns: max-content minmax(190px, 1fr) minmax(150px, .8fr);
+}
+.challenge-view .controls:has(.score-filter) {
+  grid-template-columns: max-content 140px minmax(190px, 1fr) minmax(150px, .8fr);
 }
 .challenge-view .ranking-chart { --name-width: clamp(154px, 23%, 240px); }
 .challenge-view .ranking-chart-name { white-space: normal; overflow-wrap: anywhere; }
@@ -32,30 +52,24 @@
 .challenge-view .legend-item span { margin-right: 5px; }
 .challenge-view .status-badge { padding: 3px 7px; border-radius: 5px; background: #f1f0f7; color: #4d4b61; font-size: 12px; font-weight: 600; }
 
-@media (max-width: 1110px) {
-  .challenge-view .controls, .challenge-view .controls:has(#challenge-score-filter:not([hidden])) {
+@media (max-width: 920px) {
+  .challenge-view .controls, .challenge-view .controls:has(.score-filter) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  .challenge-view .controls:has(#challenge-score-filter:not([hidden])) .filter:has([data-mode]) { grid-column: 1 / -1; }
+  .challenge-view .controls:not(:has(.score-filter)) .language-filter { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
   .challenge-view .hero-meta { gap: 5px 8px; }
   .challenge-view .hero-meta strong { font-size: 12px; }
   .challenge-view .hero-meta a { font-size: 12px; }
-  .challenge-view .evaluation-nav button { white-space: normal; }
+  .challenge-view .explorer-top { padding: 10px 8px 6px; }
+  .challenge-view .explorer-top h3 { font-size: 16px; }
   .challenge-view .ranking-chart { --name-width: 36%; --value-width: 48px; }
   .challenge-view .ranking-chart-name { display: flex; align-items: center; text-align: left; }
   .challenge-view .ranking-chart .rank-number { min-width: 17px; min-height: 19px; margin-right: 4px; }
   .challenge-view .ranking-chart-tick:not([data-edge]) { display: none; }
-  .challenge-view .controls, .challenge-view .controls:has(#challenge-score-filter:not([hidden])) {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: 8px;
-  }
-  .challenge-view .language-filter, .challenge-view .filter:has([data-mode]) { grid-column: 1 / -1; }
-  .challenge-view .controls:has(#challenge-score-filter:not([hidden])) .filter:has([data-mode]) { grid-column: 2; }
-  .challenge-view .controls:has(#challenge-score-filter:not([hidden])) { grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); }
-  .challenge-view #challenge-score-filter { align-self: stretch; grid-template-rows: auto 1fr; }
-  .challenge-view #challenge-score { height: 100%; }
+  .challenge-view .language-filter, .challenge-view .controls:has(.score-filter) .search-filter { grid-column: 1 / -1; }
+  .challenge-view .controls:has(.score-filter) { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
   .challenge-view .select-wrap select, .challenge-view .search-field input { font-size: 13px; }
   .challenge-view .select-wrap select { padding-inline: 7px 20px; }
   .challenge-view .select-wrap::after { right: 9px; }
