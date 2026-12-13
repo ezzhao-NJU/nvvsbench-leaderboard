@@ -49,17 +49,27 @@ svg.icon-library { position: absolute; width: 0; height: 0; overflow: hidden; po
 
 
 .hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 32px; padding-block: 29px 28px; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
-.hero-body { min-width: 0; }
-.hero h1 { font-size: clamp(38px, 5vw, 56px); font-weight: 735; line-height: .99; letter-spacing: -.068em; }
+.hero-body { min-width: 0; container-type: inline-size; }
+.hero h1 { font-size: min(9.4cqi, clamp(38px, 5vw, 56px)); font-weight: 735; line-height: .99; letter-spacing: -.068em; }
 .hero h1 em { display: block; margin-top: 6px; color: #5c36c7; font-size: .64em; letter-spacing: -.052em; font-style: normal; }
 .hero-description { max-width: 565px; margin-top: 13px; color: var(--muted); line-height: 1.5; }
 .hero-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 14px; margin-top: 14px; }
+.hero-links { display: flex; align-items: center; gap: 14px; }
+@container (max-width: 490px) {
+  .hero-meta { flex-direction: column; align-items: flex-start; }
+}
+@container (max-width: 420px) {
+  .hero-description { min-height: 3lh; }
+}
+@container (width > 490px) {
+  .hero-stats { min-width: 220px; }
+}
 .hero-stats { display: flex; gap: 7px 12px; align-items: center; flex-wrap: wrap; }
 .hero-stats div { display: flex; align-items: baseline; gap: 4px; }
 .hero-stats div + div { padding-left: 12px; border-left: 1px solid #d9d5e8; }
 .hero-stats dt { order: 1; color: var(--muted); font-size: 13px; font-weight: 560; white-space: nowrap; }
 .hero-stats dd { font-size: 16px; font-weight: 740; font-variant-numeric: tabular-nums; letter-spacing: -.025em; }
-.hero-demo { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #dfd8f3; padding: 5px 8px; border-radius: 6px; color: var(--accent-ink); background: #f7f3ff; white-space: nowrap; text-decoration: none; font-size: 13px; font-weight: 680; }
+.hero-demo { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #dfd8f3; padding: 5px 8px; border-radius: 6px; color: var(--accent-ink); background: #f7f3ff; white-space: nowrap; text-decoration: none; font-size: 13px; font-weight: 680; line-height: 1.25; }
 .hero-demo:hover { background: #efe8ff; }
 .hero-demo svg { width: 14px; height: 14px; }
 .hero-wave { position: relative; height: 154px; overflow: hidden; border: 1px solid #e5dff1; border-radius: 13px; background: radial-gradient(ellipse at 83% 53%, #f0e9f9e6, transparent 67%), radial-gradient(ellipse at 21% 95%, #e8edfb, transparent 60%), #fcfafe; }
@@ -277,7 +287,7 @@ dialog::backdrop { background: #20193386; backdrop-filter: blur(3px); }
   .project-nav > * { min-width: 0; padding-inline: 4px; text-align: center; white-space: normal; overflow-wrap: break-word; }
   .project-nav a > span { display: none; }
   .project-nav .project-upcoming { font-size: 11px; }
-  .hero h1 { font-size: clamp(32px, 9.6vw, 44px); }
+  .hero h1 { font-size: min(9.4cqi, 44px); }
   .hero-description { font-size: 15px; }
   .hero-meta { margin-top: 10px; gap: 6px 10px; }
   .hero-stats { gap: 6px; }

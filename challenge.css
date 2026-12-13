@@ -1,5 +1,4 @@
 .challenge-view { scroll-margin-top: 150px; }
-.challenge-view .hero-meta strong { font-size: 14px; }
 .challenge-view .explorer { scroll-margin-top: 140px; }
 .challenge-view .explorer + .explorer { margin-top: 20px; }
 .challenge-view .explorer-top { padding: 8px 14px; gap: 8px 12px; }
@@ -59,9 +58,6 @@
   .challenge-view .controls:not(:has(.score-filter)) .language-filter { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
-  .challenge-view .hero-meta { gap: 5px 8px; }
-  .challenge-view .hero-meta strong { font-size: 12px; }
-  .challenge-view .hero-meta a { font-size: 12px; }
   .challenge-view .explorer-top { padding: 10px 8px 6px; }
   .challenge-view .explorer-top h3 { font-size: 16px; }
   .challenge-view .ranking-chart { --name-width: 36%; --value-width: 48px; }
