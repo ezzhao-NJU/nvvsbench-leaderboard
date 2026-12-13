@@ -175,20 +175,20 @@ svg.icon-library { position: absolute; width: 0; height: 0; overflow: hidden; po
 .tool-button:hover:enabled, .compare-button:enabled { background: #f3eeff; border-color: #d7cbfd; color: #5428c4; }
 .compare-button:enabled:hover { background: #e9dfff; }
 .tool-button:disabled { opacity: .51; cursor: default; }
-#compare-count { padding: 0 4px; border-radius: 4px; color: #5935b9; background: #e9e0ff; font-variant-numeric: tabular-nums; }
+.compare-button span { padding: 0 4px; border-radius: 4px; color: #5935b9; background: #e9e0ff; font-variant-numeric: tabular-nums; }
 .table-scroll, .comparison-scroll { overflow-x: auto; scrollbar-color: #c4b8e4 transparent; scrollbar-width: thin; margin-top: 13px; }
 .table-scroll:focus-visible, .comparison-scroll:focus-visible { outline-offset: -2px; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
 th, td { padding: 9px 11px; border-bottom: 1px solid #ececf4; text-align: right; white-space: nowrap; }
 thead th { padding-block: 10px; color: #53576d; background: #f5f5fb; font-size: 12px; font-weight: 730; }
-#ranking-table th:first-child, #ranking-table td:first-child { width: 39px; padding-inline: 16px 5px; text-align: left; }
-#ranking-table th:nth-child(2), #ranking-table td:nth-child(2) { width: 52px; text-align: center; padding-inline: 7px; }
-#ranking-table th:nth-child(3) { min-width: 170px; text-align: left; }
-#ranking-table th:last-child, #ranking-table td:last-child { padding-right: 19px; }
-#ranking-table tr { transition: background .17s; }
-#ranking-table tbody tr:is(:hover, :focus-within, .is-selected) { background: #faf7ff; }
+.model-ranking-table th:first-child, .model-ranking-table td:first-child { width: 39px; padding-inline: 16px 5px; text-align: left; }
+.model-ranking-table th:nth-child(2), .model-ranking-table td:nth-child(2) { width: 52px; text-align: center; padding-inline: 7px; }
+.model-ranking-table th:nth-child(3) { min-width: 170px; text-align: left; }
+.model-ranking-table th:last-child, .model-ranking-table td:last-child { padding-right: 19px; }
+.model-ranking-table tr { transition: background .17s; }
+.model-ranking-table tbody tr:is(:hover, :focus-within, .is-selected) { background: #faf7ff; }
 tbody th { text-align: left; font-weight: 680; vertical-align: middle; }
-#ranking-table td.table-empty { text-align: left; padding-block: 25px; }
+.model-ranking-table td.table-empty { text-align: left; padding-block: 25px; }
 .compare-check { display: block; width: 15px; height: 15px; margin: 0; accent-color: var(--accent); cursor: pointer; }
 .compare-check:disabled { cursor: default; }
 .metric-sort, .model-link { padding: 0; border: 0; background: transparent; color: inherit; text-align: left; }
