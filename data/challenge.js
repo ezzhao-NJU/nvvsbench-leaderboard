@@ -58,6 +58,124 @@ export const results = {
         en: 52.70, enF1: 0.5096, enMntd: 0.5223, enWer: 0.2523,
       },
     },
+    // Independent Track 1 evaluations on all 1,946 clips. No competition rank.
+    {
+      model: "Xing-Audio-NVVASR · 6 tags", handle: "", rank: null, status: "Open-source",
+      valid: 1946,
+      values: {
+        bilingual: 48.51,
+        zh: 46.10, zhF1: 0.3908, zhMntd: 0.4934, zhCer: 0.1382,
+        en: 50.92, enF1: 0.4478, enMntd: 0.4183, enWer: 0.2059,
+      },
+    },
+    {
+      model: "Multilingual-NVASR · 6 tags", handle: "", rank: null, status: "Open-source · Diagnostic",
+      valid: 1941,
+      values: {
+        bilingual: 32.87,
+        zh: 35.21, zhF1: 0.2914, zhMntd: 0.6939, zhCer: 0.1311,
+        en: 30.53, enF1: 0.2554, enMntd: 0.7401, enWer: 0.2550,
+      },
+    },
+    {
+      model: "MNV-17-Qwen2.5-Omni · 15 tags", handle: "", rank: null, status: "Open-source · Diagnostic",
+      valid: 1944,
+      values: {
+        bilingual: 34.04,
+        zh: 37.97, zhF1: 0.3456, zhMntd: 0.7197, zhCer: 0.1829,
+        en: 30.12, enF1: 0.2758, enMntd: 0.7469, enWer: 0.4245,
+      },
+    },
+    {
+      model: "Qwen3-Omni-30B-A3B-Instruct", handle: "", rank: null, status: "Open-source",
+      valid: 1946,
+      values: {
+        bilingual: 44.75,
+        zh: 45.84, zhF1: 0.4172, zhMntd: 0.6017, zhCer: 0.1330,
+        en: 43.65, enF1: 0.4060, enMntd: 0.6216, enWer: 0.2337,
+      },
+    },
+    {
+      model: "Step-Audio-R1.1", handle: "", rank: null, status: "Open-source",
+      valid: 1946,
+      values: {
+        bilingual: 39.77,
+        zh: 41.88, zhF1: 0.3719, zhMntd: 0.6319, zhCer: 0.1515,
+        en: 37.65, enF1: 0.3460, enMntd: 0.6958, enWer: 0.2651,
+      },
+    },
+    {
+      model: "FireRedAudio", handle: "", rank: null, status: "Open-source",
+      valid: 1946,
+      values: {
+        bilingual: 39.41,
+        zh: 39.12, zhF1: 0.3885, zhMntd: 0.6590, zhCer: 0.4893,
+        en: 39.70, enF1: 0.3827, enMntd: 0.6950, enWer: 0.3190,
+      },
+    },
+    {
+      model: "MOSS-Audio-8B-Instruct", handle: "", rank: null, status: "Open-source",
+      valid: 1946,
+      values: {
+        bilingual: 27.04,
+        zh: 28.09, zhF1: 0.2323, zhMntd: 0.8196, zhCer: 0.1776,
+        en: 25.98, enF1: 0.2184, enMntd: 0.8436, enWer: 0.2429,
+      },
+    },
+    {
+      model: "Doubao-Seed-2.1-Lite", handle: "", rank: null, status: "Commercial",
+      valid: 1946,
+      values: {
+        bilingual: 47.53,
+        zh: 47.78, zhF1: 0.4347, zhMntd: 0.5739, zhCer: 0.1164,
+        en: 47.28, enF1: 0.4519, enMntd: 0.6156, enWer: 0.2037,
+      },
+    },
+    {
+      model: "StepAudio 3 Chat Preview", handle: "", rank: null, status: "Commercial · Diagnostic",
+      valid: 1945,
+      values: {
+        bilingual: 56.13,
+        zh: 58.55, zhF1: 0.5589, zhMntd: 0.4724, zhCer: 0.1119,
+        en: 53.70, enF1: 0.5208, enMntd: 0.5323, enWer: 0.2108,
+      },
+    },
+    {
+      model: "Qwen3.5-Omni-Plus", handle: "", rank: null, status: "Commercial · Diagnostic",
+      valid: 1943,
+      values: {
+        bilingual: 47.53,
+        zh: 43.93, zhF1: 0.4118, zhMntd: 0.6756, zhCer: 0.1385,
+        en: 51.14, enF1: 0.4985, enMntd: 0.5833, enWer: 0.2082,
+      },
+    },
+    {
+      model: "Gemini 3.1 Pro Preview", handle: "", rank: null, status: "Commercial · Diagnostic",
+      valid: 1931,
+      values: {
+        bilingual: 55.56,
+        zh: 56.86, zhF1: 0.5347, zhMntd: 0.4426, zhCer: 0.1709,
+        en: 54.26, enF1: 0.5218, enMntd: 0.4987, enWer: 0.2292,
+      },
+    },
+    {
+      model: "Gemini 3.8 Flash", handle: "", rank: null, status: "Commercial · Diagnostic",
+      valid: 1945,
+      values: {
+        bilingual: 49.16,
+        zh: 55.12, zhF1: 0.5250, zhMntd: 0.4856, zhCer: 0.1913,
+        en: 43.20, enF1: 0.4085, enMntd: 0.6484, enWer: 0.2428,
+      },
+    },
+    {
+      model: "Qwen-Audio-3.1-Captioner", handle: "", rank: null, status: "Commercial · Diagnostic",
+      valid: 1942,
+      values: {
+        bilingual: 55.22,
+        zh: 53.97, zhF1: 0.5204, zhMntd: 0.5686, zhCer: 0.1089,
+        en: 56.48, enF1: 0.5605, enMntd: 0.5411, enWer: 0.1933,
+      },
+    },
   ],
   overall: [
     {

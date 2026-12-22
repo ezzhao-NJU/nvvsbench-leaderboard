@@ -1,4 +1,4 @@
-import { results } from "./data/challenge.js";
+import { results } from "./data/challenge.js?v=track1-14";
 import { renderRankingChart } from "./ranking-chart.js?v=3";
 import { element, installViewSwitch, renderComparison, renderRankingTable, saveCSV } from "./ranking-ui.js";
 
@@ -93,7 +93,8 @@ function initTrack(panel, isGeneration) {
   function showModel(row) {
     document.querySelector("#model-context").textContent = contextLabel();
     document.querySelector("#model-title").textContent = row.model;
-    document.querySelector("#model-uncertainty").textContent = describeModel(row).badge;
+    const coverage = row.valid == null ? "" : " · " + row.valid.toLocaleString("en-US") + " / 1,946 valid predictions";
+    document.querySelector("#model-uncertainty").textContent = describeModel(row).badge + coverage;
     const items = currentColumns().map(id => {
       const item = element("div");
       item.append(element("dt", metrics[id].label), element("dd", displayScore(id, row.values[id])));
@@ -143,6 +144,7 @@ function initTrack(panel, isGeneration) {
     const metric = metrics[state.metric];
     const rows = visible.filter(row => Number.isFinite(row.values[state.metric]));
     const notes = [metric.description];
+    if (!isGeneration) notes.push("Scores for 6 or 15 tags cover different label sets and are not directly comparable with 16-tag scores.");
     if (category() === "overall") notes.push("Overall = 0.30 × Objective + 0.70 × Subjective.");
     notes.push("Rankings include all scored systems and do not affect official awards.");
     if (rows.length !== visible.length) notes.push("NVV-Gen has no published score for this metric.");

@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="./visitors.css?v=4">
   <link rel="stylesheet" href="./challenge.css?v=4">
   <script type="module" src="./app.js?v=7"></script>
-  <script type="module" src="./challenge.js?v=3"></script>
+  <script type="module" src="./challenge.js?v=4"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -266,7 +266,9 @@
       <details class="support-section" id="challenge-notes">
         <summary><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bars"/></svg> Evaluation details</span></summary>
         <div class="support-content">
-          <p><b>Track 1 · Understanding.</b> Detecting and transcribing non-verbal vocalizations in speech. The objective ranking averages the Chinese and English scores. Per-language F1, mNTD and CER/WER are available for the top five submissions and Gemini. The organizers did not report a breakdown for NVV-Gen.</p>
+          <p><b>Track 1 · Understanding.</b> The bilingual score averages Chinese and English scores. All systems except NVV-Gen report per-language F1, mNTD and tagged CER or WER.</p>
+          <p class="panel-note">We evaluated 13 additional systems outside the competition on all 1,946 clips. Open a model to see its valid prediction count. Diagnostic scores include transcripts that were empty after normalization. These count as errors.</p>
+          <p class="panel-note">Xing-Audio-NVVASR and Multilingual-NVASR each support six tags. Both cover breath, laugh, cry, cough and sigh. Xing also covers throat clearing, and Multilingual covers sneeze. MNV-17 covers all tags except gasp. We kept every transcript and scored only the supported tags for each system. The other ten systems cover all 16 tags. Qwen-Audio-3.1-Captioner uses its fixed prompt and inline event mapping. The other nine use the same English prompt.</p>
           <p class="panel-note"><b>Track 2 · Generation.</b> Synthesizing speech with non-verbal vocalizations. Final ranking combines objective automatic scoring with a subjective listening test.</p>
           <div data-notes="overall" hidden>
             <p class="panel-note">Final score = 0.30 × Objective + 0.70 × Subjective; Bilingual is the mean of the ZH and EN final scores. <b>VocalMind</b> is the organizers' post-trained system, listed for reference only — it does not enter the official award ranking. Select <b>Objective</b> to include commercial systems, which only have automatic scores.</p>
@@ -315,7 +317,8 @@
               <li class="legend-item"><span class="status-badge b-ok">Qualified</span> valid competing submission</li>
               <li class="legend-item"><span class="status-badge b-baseline">Baseline</span> organizers' NVV-Gen reference</li>
               <li class="legend-item"><span class="status-badge b-noncompeting">Non-competing</span> organizers' internal system, out of competition</li>
-              <li class="legend-item"><span class="status-badge b-nc">Commercial</span> external system, out of competition</li>
+              <li class="legend-item"><span class="status-badge b-nc">Commercial</span> external commercial system, out of competition</li>
+              <li class="legend-item"><span class="status-badge b-nc">Open-source</span> external open-source system, out of competition</li>
             </ul>
             <p class="legend-note">Rankings include all systems with a published score for the selected metric, including commercial and non-competing systems. These positions do not change the official awards.</p>
           </div>
