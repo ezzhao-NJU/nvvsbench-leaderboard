@@ -60,7 +60,7 @@ export const results = {
     },
     // Independent Track 1 evaluations on all 1,946 clips. No competition rank.
     {
-      model: "Xing-Audio-NVVASR · 6 tags", handle: "", rank: null, status: "Open-source",
+      model: "Xing-Audio-NVVASR(6 tags)", handle: "", rank: null, status: "Open-source",
       valid: 1946,
       values: {
         bilingual: 48.51,
@@ -69,7 +69,7 @@ export const results = {
       },
     },
     {
-      model: "Multilingual-NVASR · 6 tags", handle: "", rank: null, status: "Open-source · Diagnostic",
+      model: "Multilingual-NVASR(6 tags)", handle: "", rank: null, status: "Open-source · Diagnostic",
       valid: 1941,
       values: {
         bilingual: 32.87,
@@ -78,7 +78,7 @@ export const results = {
       },
     },
     {
-      model: "MNV-17-Qwen2.5-Omni · 15 tags", handle: "", rank: null, status: "Open-source · Diagnostic",
+      model: "MNV-17-Qwen2.5-Omni(15 tags)", handle: "", rank: null, status: "Open-source · Diagnostic",
       valid: 1944,
       values: {
         bilingual: 34.04,

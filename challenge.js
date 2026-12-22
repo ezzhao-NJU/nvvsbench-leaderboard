@@ -1,4 +1,4 @@
-import { results } from "./data/challenge.js?v=track1-14";
+import { results } from "./data/challenge.js?v=track1-15";
 import { renderRankingChart } from "./ranking-chart.js?v=3";
 import { element, installViewSwitch, renderComparison, renderRankingTable, saveCSV } from "./ranking-ui.js";
 
